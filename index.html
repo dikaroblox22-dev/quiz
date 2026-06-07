@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Bahasa Indonesia – 40 Soal</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ─── Tokens ─── */
+:root {
+  --ink:      #0a0a0f;
+  --ink2:     #3a3a4a;
+  --ink3:     #8888a0;
+  --ink4:     #bbbbcc;
+  --paper:    #f5f4f0;
+  --white:    #ffffff;
+  --blue:     #1246f0;
+  --blue-lt:  #e8edff;
+  --blue-md:  #c5d0ff;
+  --green:    #0f7a4e;
+  --green-lt: #e6f5ee;
+  --red:      #cc2a2a;
+  --red-lt:   #fdeaea;
+  --gold:     #b08a00;
+  --r:        16px;
+  --r-sm:     10px;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --sans:  'Inter', system-ui, sans-serif;
+}
+
+/* ─── Base ─── */
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--paper);
+  min-height: 100vh;
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════
+   NAVBAR
+═══════════════════════════════ */
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 2.5rem;
+  height: 60px;
+  background: rgba(245,244,240,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+.nav-logo {
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+  font-style: italic;
+}
+.nav-logo span { font-style: normal; color: var(--blue); }
+.nav-links {
+  display: flex; gap: 2rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--ink3); text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-cta {
+  font-size: 13px; font-weight: 600;
+  color: var(--white);
+  background: var(--ink);
+  padding: 8px 18px;
+  border-radius: 99px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.nav-cta:hover { opacity: 0.8; }
+
+/* ═══════════════════════════════
+   HERO (reg-screen)
+═══════════════════════════════ */
+#reg-screen {
+  display: none;
+  min-height: 100vh;
+  padding-top: 60px;
+}
+#reg-screen.active { display: block; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+/* Left column */
+.hero-left {
+  padding: 5rem 4rem 4rem;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid rgba(0,0,0,0.08);
+  position: relative;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 600;
+  color: var(--blue); letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.hero-tag::before {
+  content: '';
+  display: block; width: 24px; height: 1px;
+  background: var(--blue);
+}
+.hero-h1 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+.hero-h1 em {
+  font-style: italic;
+  color: var(--blue);
+}
+.hero-desc {
+  font-size: 15px; line-height: 1.7;
+  color: var(--ink3);
+  max-width: 380px;
+  margin-bottom: 3rem;
+}
+.hero-meta {
+  display: flex; gap: 2.5rem;
+}
+.hero-meta-item .num {
+  font-family: var(--serif);
+  font-size: 32px; line-height: 1;
+  color: var(--ink);
+  font-style: italic;
+}
+.hero-meta-item .lbl {
+  font-size: 11px; font-weight: 500;
+  color: var(--ink3); margin-top: 3px;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+
+/* Right column — form */
+.hero-right {
+  padding: 5rem 4rem 4rem;
+  display: flex; flex-direction: column;
+  justify-content: center;
+  background: var(--white);
+  position: relative;
+}
+.hero-right::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue), #6d9bff);
+}
+.form-heading {
+  font-family: var(--serif);
+  font-size: 28px;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+.form-sub {
+  font-size: 13.5px; color: var(--ink3);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  font-size: 11px; font-weight: 600;
+  color: var(--ink3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 7px;
+}
+.field-group { margin-bottom: 1.4rem; }
+input[type=text] {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid #e2e2e8;
+  border-radius: var(--r-sm);
+  font-size: 15px; font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+input[type=text]::placeholder { color: var(--ink4); }
+input[type=text]:focus {
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(18,70,240,0.08);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+.btn-primary {
+  width: 100%;
+  padding: 15px 24px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 14px; font-weight: 600;
+  border: none; border-radius: var(--r-sm);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.75rem;
+}
+.btn-primary:hover { background: #1246f0; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+.btn-primary .arrow {
+  width: 30px; height: 30px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.info-chips { display: none; }
+
+/* ═══════════════════════════════
+   QUIZ SCREEN
+═══════════════════════════════ */
+#quiz-screen {
+  display: none;
+  padding-top: 60px;
+  min-height: 100vh;
+}
+#quiz-screen.active { display: block; }
+
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.quiz-sidebar {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid rgba(0,0,0,0.07);
+  background: var(--white);
+  position: sticky; top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+}
+.sidebar-label {
+  font-size: 10px; font-weight: 700;
+  color: var(--ink4); letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+.progress-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.progress-label {
+  font-size: 12px; font-weight: 600;
+  color: var(--ink3);
+}
+.progress-bar {
+  height: 3px;
+  background: #e8e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 2px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+.dot-nav {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  margin-bottom: 0;
+}
+.dot {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  background: #eeeef5;
+  border: none;
+  cursor: pointer;
+  font-size: 0;
+  transition: all 0.15s;
+  padding: 0;
+}
+.dot:hover { background: var(--blue-md); transform: scale(1.15); }
+.dot.answered { background: var(--blue-md); }
+.dot.current { background: var(--blue); box-shadow: 0 0 0 2px rgba(18,70,240,0.25); }
+.dot.correct-d { background: #86efac; }
+.dot.wrong-d { background: #fca5a5; }
+
+/* Main quiz area */
+.quiz-main {
+  padding: 3rem 3.5rem;
+  max-width: 680px;
+}
+.topic-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 600;
+  color: var(--blue);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.topic-badge::before {
+  content: '';
+  display: block; width: 16px; height: 1.5px;
+  background: var(--blue);
+}
+.question-text {
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 2rem;
+  letter-spacing: -0.3px;
+}
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 1.5rem; }
+.opt {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 16px 20px;
+  border: 1.5px solid #e2e2e8;
+  border-radius: var(--r);
+  background: var(--white);
+  cursor: pointer;
+  font-size: 14px; font-family: var(--sans);
+  color: var(--ink2);
+  text-align: left; line-height: 1.6;
+  transition: all 0.18s;
+  width: 100%;
+  position: relative; overflow: hidden;
+}
+.opt::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--blue-lt);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+.opt:hover:not(:disabled):not(.selected):not(.correct):not(.wrong) {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.opt:hover:not(:disabled):not(.selected):not(.correct):not(.wrong)::after { opacity: 1; }
+.opt .letter {
+  font-size: 11px; font-weight: 700;
+  width: 28px; height: 28px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 8px;
+  background: #f0f0f6;
+  color: var(--ink3);
+  border: 1px solid #e4e4ee;
+  position: relative; z-index: 1;
+  transition: all 0.18s;
+}
+.opt > span:last-child { position: relative; z-index: 1; margin-top: 2px; }
+.opt.selected { border-color: var(--blue); background: var(--blue-lt); color: var(--blue); }
+.opt.selected .letter { background: var(--blue); color: #fff; border-color: var(--blue); }
+.opt.correct { border-color: var(--green); background: var(--green-lt); color: var(--green); }
+.opt.correct .letter { background: var(--green); color: #fff; border-color: var(--green); }
+.opt.wrong { border-color: var(--red); background: var(--red-lt); color: var(--red); }
+.opt.wrong .letter { background: var(--red); color: #fff; border-color: var(--red); }
+.opt:disabled { cursor: default; }
+.opt:disabled::after { display: none; }
+
+.feedback {
+  font-size: 13px; color: var(--red); font-weight: 500;
+  margin-bottom: 1.25rem; padding: 12px 16px;
+  background: var(--red-lt);
+  border: 1px solid rgba(204,42,42,0.18);
+  border-radius: var(--r-sm);
+  display: none; line-height: 1.6;
+}
+.feedback.show { display: block; }
+
+.nav-row {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 10px;
+  padding-top: 1rem;
+  border-top: 1px solid #e8e8f0;
+}
+.btn-nav {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 20px;
+  border: 1.5px solid #e2e2e8;
+  background: var(--white);
+  color: var(--ink3);
+  font-size: 13px; font-weight: 600; font-family: var(--sans);
+  border-radius: 99px;
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-nav:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+.btn-nav:disabled { opacity: 0.3; cursor: default; }
+.btn-submit {
+  display: none;
+  padding: 11px 24px;
+  background: var(--blue);
+  color: #fff;
+  font-size: 13px; font-weight: 600; font-family: var(--sans);
+  border: none; border-radius: 99px;
+  cursor: pointer; transition: all 0.18s;
+  box-shadow: 0 4px 16px rgba(18,70,240,0.3);
+}
+.btn-submit:hover { background: #0a34cc; transform: translateY(-1px); box-shadow: 0 6px 24px rgba(18,70,240,0.4); }
+.btn-submit.show { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ═══════════════════════════════
+   RESULT SCREEN
+═══════════════════════════════ */
+#result-screen {
+  display: none;
+  padding-top: 60px;
+}
+#result-screen.active { display: block; }
+
+.result-hero {
+  background: var(--ink);
+  color: #fff;
+  padding: 4rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem;
+}
+.result-hero-left { }
+.res-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.45);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.res-tag::before { content: ''; display: block; width: 20px; height: 1px; background: rgba(255,255,255,0.3); }
+.result-top h2 {
+  font-family: var(--serif);
+  font-size: 38px; font-weight: normal;
+  letter-spacing: -0.8px; line-height: 1.15;
+  color: #fff;
+}
+.result-top p { font-size: 14px; color: rgba(255,255,255,0.45); margin-top: 8px; }
+
+.score-circle {
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.15);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+}
+.score-circle::before {
+  content: '';
+  position: absolute; inset: 6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.score-circle .score-num {
+  font-family: var(--serif);
+  font-size: 52px; font-weight: normal;
+  color: #fff; line-height: 1;
+  font-style: italic;
+}
+.score-circle .score-sub { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+.grade-badge {
+  display: inline-block;
+  font-size: 13px; font-weight: 600;
+  padding: 7px 20px; border-radius: 99px;
+  margin-top: 1.25rem;
+}
+
+.result-body { padding: 3rem 4rem; background: var(--white); }
+
+.stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0; margin-bottom: 3rem;
+  border: 1px solid #e8e8f0; border-radius: var(--r);
+  overflow: hidden;
+}
+.stat-box {
+  padding: 24px 20px; text-align: center;
+  border-right: 1px solid #e8e8f0;
+  background: var(--white);
+}
+.stat-box:last-child { border-right: none; }
+.stat-box .snum {
+  font-family: var(--serif);
+  font-size: 40px; font-style: italic; line-height: 1;
+}
+.stat-box .slbl {
+  font-size: 11px; font-weight: 600;
+  color: var(--ink3); margin-top: 5px;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+
+.section-title {
+  font-size: 11px; font-weight: 700;
+  color: var(--ink4);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 1rem; padding-bottom: 1rem;
+  border-bottom: 1px solid #e8e8f0;
+}
+.review-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 3rem; }
+.review-item {
+  padding: 13px 16px; border-radius: var(--r-sm);
+  font-size: 13.5px; display: flex; gap: 12px; align-items: flex-start;
+  border: 1px solid transparent;
+}
+.review-item.ok { background: var(--green-lt); color: #0d5e3a; border-color: rgba(15,122,78,0.15); }
+.review-item.ng { background: var(--red-lt); color: #9b1f1f; border-color: rgba(204,42,42,0.15); }
+.ri-icon { font-size: 14px; margin-top: 2px; flex-shrink: 0; }
+.ri-body { flex: 1; line-height: 1.6; }
+.ri-ans { font-size: 12px; opacity: 0.65; margin-top: 4px; }
+
+/* Leaderboard */
+.lb-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.lb-header span {
+  font-family: var(--serif);
+  font-size: 20px; color: var(--ink);
+  letter-spacing: -0.3px;
+}
+.lb-badge {
+  font-size: 11px; font-weight: 600; padding: 4px 12px;
+  background: var(--blue-lt); color: var(--blue);
+  border-radius: 99px;
+}
+.lb-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 2rem; border: 1px solid #e8e8f0; border-radius: var(--r); overflow: hidden; }
+.lb-row {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px;
+  font-size: 13.5px;
+  border-bottom: 1px solid #f0f0f6;
+  background: var(--white); transition: background 0.15s;
+}
+.lb-row:last-child { border-bottom: none; }
+.lb-row:hover { background: var(--paper); }
+.lb-row.me { background: var(--blue-lt); border-bottom-color: var(--blue-md); }
+.lb-rank { font-family: var(--serif); font-size: 18px; color: var(--ink4); min-width: 32px; font-style: italic; }
+.lb-rank.top { color: var(--gold); }
+.lb-name { flex: 1; font-weight: 600; color: var(--ink); }
+.lb-kelas { font-size: 11px; color: var(--ink4); font-weight: 400; margin-left: 4px; }
+.lb-score { font-family: var(--serif); font-size: 20px; font-style: italic; color: var(--blue); }
+.lb-date { font-size: 11px; color: var(--ink4); }
+.lb-empty { text-align: center; color: var(--ink4); font-size: 13px; padding: 2rem; }
+
+.btn-retry {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  color: var(--ink3);
+  font-family: var(--sans);
+  font-size: 14px; font-weight: 600;
+  border: 1.5px solid #e2e2e8;
+  border-radius: var(--r-sm);
+  cursor: pointer; transition: all 0.18s;
+}
+.btn-retry:hover { border-color: var(--ink); color: var(--ink); background: var(--paper); }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ddd; border-radius: 2px; }
+
+/* ═══════════════════════════════
+   RESPONSIVE — MOBILE
+═══════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .navbar { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+
+  /* Hero / Reg screen — stack vertically */
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+  .hero-left {
+    padding: 3rem 1.5rem 2rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .hero-h1 { font-size: clamp(32px, 8vw, 48px); }
+  .hero-right {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+  .hero-meta { gap: 1.5rem; }
+
+  /* Quiz layout — stack, sidebar goes below */
+  .quiz-layout {
+    grid-template-columns: 1fr;
+  }
+  .quiz-sidebar {
+    position: static;
+    height: auto;
+    border-right: none;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    padding: 1.25rem 1.25rem 1.5rem;
+    order: 2;
+  }
+  .quiz-main {
+    padding: 1.5rem 1.25rem 2rem;
+    max-width: 100%;
+    order: 1;
+  }
+  .dot-nav { grid-template-columns: repeat(10, 1fr); }
+  .question-text { font-size: 18px; }
+  .opt { padding: 13px 14px; font-size: 13.5px; }
+
+  /* Result screen */
+  .result-hero {
+    grid-template-columns: 1fr;
+    padding: 2.5rem 1.5rem;
+    gap: 1.5rem;
+  }
+  .result-hero-left { order: 1; }
+  .score-circle { order: 0; align-self: flex-start; }
+  .result-body { padding: 2rem 1.25rem; }
+  .stats-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Nav row buttons */
+  .nav-row { gap: 6px; }
+  .btn-nav { padding: 10px 14px; font-size: 12px; }
+  .btn-submit { padding: 10px 16px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">kuis<span>.</span>bindo</div>
+  <ul class="nav-links">
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#">Materi</a></li>
+    <li><a href="#">Ranking</a></li>
+  </ul>
+  <a class="nav-cta" href="#">Masuk</a>
+</nav>
+
+<!-- REG SCREEN -->
+<div id="reg-screen" class="screen active">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Ujian Bahasa Indonesia</div>
+      <h1 class="hero-h1">Uji<br>Kemampuan<br><em>Bahasamu.</em></h1>
+      <p class="hero-desc">
+        40 soal pilihan ganda berbasis kisi-kisi resmi. Langsung dinilai, ada papan ranking, dan review jawaban lengkap.
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <div class="num">40</div>
+          <div class="lbl">Soal</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">~20</div>
+          <div class="lbl">Menit</div>
+        </div>
+        <div class="hero-meta-item">
+          <div class="num">100</div>
+          <div class="lbl">Nilai Max</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <p class="form-heading">Mulai Kuis</p>
+      <p class="form-sub">Isi identitasmu dulu sebelum mengerjakan soal.</p>
+
+      <div class="field-group">
+        <label>Nama Lengkap</label>
+        <input type="text" id="inp-name" placeholder="Contoh: Budi Santoso" maxlength="60" onkeydown="if(event.key==='Enter')startQuiz()">
+      </div>
+      <div class="form-row">
+        <div class="field-group" style="margin-bottom:0">
+          <label>Kelas</label>
+          <input type="text" id="inp-kelas" placeholder="XII IPA 1" maxlength="20" onkeydown="if(event.key==='Enter')startQuiz()">
+        </div>
+        <div class="field-group" style="margin-bottom:0">
+          <label>No. Absen</label>
+          <input type="text" id="inp-absen" placeholder="01" maxlength="5" onkeydown="if(event.key==='Enter')startQuiz()">
+        </div>
+      </div>
+      <button class="btn-primary" onclick="startQuiz()">
+        <span>Mulai Kuis Sekarang</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+  <div class="info-chips"></div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="screen">
+  <div class="quiz-layout">
+    <aside class="quiz-sidebar">
+      <div class="sidebar-label">Progress</div>
+      <div class="progress-header">
+        <span class="progress-label" id="q-counter">Soal 1 / 40</span>
+        <span class="progress-label" id="q-pct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+      <div class="sidebar-label" style="margin-bottom:0.75rem">Navigasi Soal</div>
+      <div class="dot-nav" id="dot-nav"></div>
+    </aside>
+
+    <main class="quiz-main">
+      <span class="topic-badge" id="q-topic">Topik</span>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-opts"></div>
+      <div class="feedback" id="q-feedback"></div>
+      <div class="nav-row">
+        <button class="btn-nav" id="btn-prev" onclick="go(-1)">← Sebelumnya</button>
+        <button class="btn-submit" id="btn-submit" onclick="handleSubmit()">✔ Kumpulkan Jawaban</button>
+        <button class="btn-nav" id="btn-next" onclick="go(1)">Selanjutnya →</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen" class="screen">
+  <div class="result-hero">
+    <div class="result-hero-left">
+      <div class="res-tag">Hasil Kuis</div>
+      <div class="result-top">
+        <h2 id="res-greeting"></h2>
+        <p id="res-kelas"></p>
+      </div>
+      <div class="grade-badge" id="res-grade"></div>
+    </div>
+    <div class="score-circle">
+      <div class="score-num" id="res-score"></div>
+      <div class="score-sub">dari 100</div>
+    </div>
+  </div>
+
+  <div class="result-body">
+    <div class="stats-grid">
+      <div class="stat-box"><div class="snum" id="stat-b" style="color:#0f7a4e"></div><div class="slbl">Benar</div></div>
+      <div class="stat-box"><div class="snum" id="stat-s" style="color:#cc2a2a"></div><div class="slbl">Salah</div></div>
+      <div class="stat-box"><div class="snum" id="stat-k" style="color:#b08a00"></div><div class="slbl">Kosong</div></div>
+    </div>
+
+    <div class="section-title">Tinjauan Jawaban</div>
+    <div class="review-list" id="review-list"></div>
+
+    <div class="lb-header">
+      <span>Papan Nilai</span>
+      <span class="lb-badge" id="lb-count"></span>
+    </div>
+    <div class="lb-list" id="lb-list"></div>
+    <button class="btn-retry" onclick="resetQuiz()">↺ Coba Lagi</button>
+  </div>
+</div>
+
+<script>
+const Q = [
+  {t:"Fungsi Intrinsik Cerpen",q:"Fungsi intrinsik cerpen adalah fungsi yang berkaitan dengan...",o:["Nilai sosial yang terkandung di dalamnya","Unsur-unsur pembangun cerpen dari dalam karya itu sendiri","Pengaruh cerpen terhadap masyarakat pembacanya","Latar belakang pengarang dalam menulis cerpen"],a:1},
+  {t:"Nilai Sejarah & Kehidupan",q:"Nilai kehidupan yang paling banyak ditemukan dalam cerpen berlatar sejarah adalah...",o:["Nilai religius yang mengutamakan ibadah formal","Nilai perjuangan dan nasionalisme bangsa","Nilai estetika dalam penggunaan bahasa kiasan","Nilai hiburan semata bagi pembaca"],a:1},
+  {t:"Majas",q:"Kalimat 'Matahari tersenyum menyambut pagi' menggunakan majas...",o:["Hiperbola","Metafora","Personifikasi","Litotes"],a:2},
+  {t:"Majas",q:"'Seribu kenangan memelukku erat' adalah contoh majas...",o:["Hiperbola","Personifikasi","Simile","Metonimia"],a:1},
+  {t:"Intonasi & Ekspresi",q:"Dalam membaca teks cerpen yang mengandung adegan menegangkan, intonasi yang tepat adalah...",o:["Monoton dan pelan tanpa variasi nada","Cepat dengan tekanan pada kata-kata kunci yang membangun ketegangan","Sangat lambat dan berbisik agar dramatis","Keras sepanjang pembacaan tanpa jeda"],a:1},
+  {t:"Penokohan Cerpen",q:"Teknik penggambaran tokoh melalui pikiran dan perasaan tokoh itu sendiri disebut...",o:["Teknik analitik","Teknik dramatik","Teknik psikologis","Teknik dialog"],a:2},
+  {t:"Penokohan Cerpen",q:"Tokoh yang mendukung atau memperlancar cerita dengan sifat baik hati disebut...",o:["Antagonis","Tritagonis","Deuteragonis","Protagonis"],a:3},
+  {t:"Ejaan Bahasa Indonesia",q:"Penulisan yang benar sesuai EBI adalah...",o:["Dia pergi ke-Jakarta kemarin","Buku itu ber-harga mahal","Ia sudah mem-baca buku itu","Mereka bekerja sama menyelesaikan tugas"],a:3},
+  {t:"Ejaan Bahasa Indonesia",q:"Kata ulang yang ditulis dengan benar adalah...",o:["berlari-lari","ber-lari2","berlari2","ber-lari-lari"],a:0},
+  {t:"Konflik Cerpen",q:"Konflik utama dalam unsur intrinsik cerpen adalah...",o:["Perbedaan latar tempat dan waktu dalam cerita","Pertentangan atau benturan kepentingan yang menjadi penggerak alur cerita","Persamaan sifat antara tokoh utama dan tokoh pembantu","Gaya bahasa yang digunakan pengarang"],a:1},
+  {t:"Konflik Cerpen",q:"Konflik eksternal dalam cerpen terjadi antara...",o:["Tokoh dengan dirinya sendiri","Tokoh dengan pikirannya","Tokoh dengan tokoh lain atau lingkungannya","Tokoh dengan kenangan masa lalunya"],a:2},
+  {t:"Ide Pokok Cerpen",q:"Ide pokok sebuah cerpen paling tepat ditemukan dengan cara...",o:["Membaca judul cerpen saja","Melihat jumlah halaman cerpen","Memahami konflik utama dan tema yang dikembangkan pengarang","Menghitung jumlah tokoh yang muncul"],a:2},
+  {t:"Evaluasi Teks Sejarah",q:"Dalam mengevaluasi gagasan teks cerita sejarah, hal utama yang perlu diperhatikan adalah...",o:["Keindahan bahasa pengarang semata","Kesesuaian fakta sejarah dengan cerita yang disajikan","Jumlah halaman teks sejarah","Popularitas pengarang di kalangan pembaca"],a:1},
+  {t:"Nilai Budaya & Moral",q:"Nilai moral dalam karya sastra adalah...",o:["Nilai yang berhubungan dengan adat-istiadat suatu daerah","Nilai yang mengajarkan tentang perilaku baik dan buruk dalam kehidupan","Nilai yang berkaitan dengan kepercayaan spiritual","Nilai tentang keindahan alam dan lingkungan"],a:1},
+  {t:"Nilai Budaya & Moral",q:"Nilai budaya dalam sebuah cerpen tercermin dari...",o:["Gaya penulisan pengarang yang modern","Tradisi, adat, dan cara hidup masyarakat yang digambarkan dalam cerita","Jumlah kata dalam cerpen tersebut","Penerbit yang menerbitkan cerpen tersebut"],a:1},
+  {t:"Tema Puisi",q:"Tema puisi merupakan...",o:["Suasana yang dirasakan pembaca saat membaca puisi","Gagasan pokok atau ide utama yang mendasari keseluruhan puisi","Gaya bahasa yang digunakan penyair","Jumlah baris dalam setiap bait puisi"],a:1},
+  {t:"Makna Denotatif Puisi",q:"Makna denotatif dalam puisi adalah...",o:["Makna kiasan yang tersirat di balik kata","Makna sebenarnya atau makna kamus dari sebuah kata","Makna yang hanya dipahami oleh penyair","Makna yang berubah-ubah tergantung pembaca"],a:1},
+  {t:"Diksi Puisi",q:"Diksi dalam puisi adalah...",o:["Jumlah kata dalam satu bait","Pilihan kata yang dilakukan penyair untuk menciptakan efek tertentu","Cara pembacaan puisi di depan umum","Irama dan ritme dalam puisi"],a:1},
+  {t:"Deklamasi Puisi",q:"Hal yang paling membedakan deklamasi puisi dengan pembacaan puisi biasa adalah...",o:["Deklamasi tidak memerlukan hafalan teks","Deklamasi dilakukan dengan penghayatan, mimik, dan gerak tubuh yang ekspresif","Deklamasi hanya dilakukan oleh penyairnya sendiri","Deklamasi tidak membutuhkan intonasi khusus"],a:1},
+  {t:"Makna Konotatif",q:"Kalimat 'Dia adalah bunga desa yang dikagumi semua orang' menggunakan makna...",o:["Denotatif","Konotatif","Gramatikal","Leksikal"],a:1},
+  {t:"Rima & Tipografi",q:"Pola rima puisi yang berselang (a-b-a-b) disebut rima...",o:["Peluk","Berselang","Kembar","Terus"],a:1},
+  {t:"Rima & Tipografi",q:"Tipografi dalam puisi merujuk pada...",o:["Tema dan pesan yang disampaikan penyair","Tata letak, bentuk visual, dan perwajahan puisi di atas halaman","Jumlah suku kata dalam setiap baris","Makna kiasan yang terkandung dalam puisi"],a:1},
+  {t:"Citraan Puisi",q:"'Harum bunga melati menyapa hidungku' adalah contoh citraan...",o:["Visual (penglihatan)","Auditif (pendengaran)","Olfaktori (penciuman)","Taktil (perabaan)"],a:2},
+  {t:"Musikalisasi Puisi",q:"Musikalisasi puisi adalah...",o:["Membaca puisi dengan irama yang berulang-ulang","Pengubahan puisi menjadi karya musik dengan tetap mempertahankan isi dan nilai puisi","Menulis puisi yang terinspirasi dari lagu","Mendeklamasikan puisi diiringi tepuk tangan penonton"],a:1},
+  {t:"Pesan Moral Puisi",q:"Cara terbaik menemukan pesan moral puisi adalah dengan...",o:["Menghitung jumlah bait dalam puisi","Melihat nama penyair di sampul buku","Memahami makna keseluruhan puisi secara mendalam dan menghubungkannya dengan nilai kehidupan","Mencari kata-kata bermakna positif saja"],a:2},
+  {t:"Evaluasi Pertunjukan Drama",q:"Aspek utama yang dievaluasi dalam pertunjukan drama adalah...",o:["Harga tiket pertunjukan","Akting, tata panggung, penghayatan peran, dan kesesuaian dengan naskah","Jumlah penonton yang hadir","Lama durasi pertunjukan"],a:1},
+  {t:"Perbedaan Drama, Puisi & Prosa",q:"Perbedaan utama drama dengan puisi dan prosa adalah...",o:["Drama tidak menggunakan bahasa Indonesia yang baku","Drama dirancang untuk dipentaskan dan menggunakan dialog antar tokoh","Drama tidak memiliki tema atau pesan moral","Drama selalu lebih pendek daripada puisi dan prosa"],a:1},
+  {t:"Struktur Drama",q:"Urutan struktur drama yang benar adalah...",o:["Klimaks – orientasi – konflik – resolusi","Orientasi – komplikasi – klimaks – resolusi","Konflik – orientasi – klimaks – koda","Resolusi – orientasi – komplikasi – konflik"],a:1},
+  {t:"Format Naskah Drama",q:"Bagian dalam naskah drama yang menjelaskan ekspresi, gerak, atau situasi panggung disebut...",o:["Dialog","Prolog","Petunjuk laku (stage direction)","Epilog"],a:2},
+  {t:"Bermain Peran Drama",q:"Hal terpenting dalam bermain peran (role playing) drama adalah...",o:["Menghafalkan dialog sebanyak-banyaknya tanpa penghayatan","Menghayati karakter tokoh sesuai sifat dan latar belakangnya dalam cerita","Berpakaian semewah mungkin","Berbicara dengan suara sekeras-kerasnya"],a:1},
+  {t:"Penokohan Dialog Drama",q:"Cara menganalisis penokohan dalam dialog drama yang tepat adalah...",o:["Hanya melihat nama tokoh dalam naskah","Memperhatikan pilihan kata, cara bicara, dan sikap tokoh dalam setiap dialog","Menghitung berapa kali tokoh muncul di panggung","Melihat kostum yang dikenakan tokoh"],a:1},
+  {t:"Alur Drama",q:"Bagian alur drama di mana ketegangan mencapai puncaknya disebut...",o:["Eksposisi","Komplikasi","Klimaks","Resolusi"],a:2},
+  {t:"Kaidah Kebahasaan Dialog",q:"Kaidah kebahasaan yang khas dalam dialog drama adalah...",o:["Penggunaan bahasa formal dan kaku sepanjang drama","Penggunaan kalimat langsung, kadang tidak baku, sesuai karakter dan suasana tokoh","Penggunaan majas sebanyak mungkin dalam setiap dialog","Penghindaran kata seru dan ekspresi emosi"],a:1},
+  {t:"Pamflet Drama",q:"Fungsi utama pamflet drama adalah...",o:["Menjadi naskah cadangan para pemain","Menyampaikan informasi singkat tentang pertunjukan kepada calon penonton","Menjadi bahan evaluasi sutradara setelah pertunjukan","Menggantikan poster dalam promosi drama"],a:1},
+  {t:"Evaluasi Pesan Drama",q:"Langkah pertama mengevaluasi pesan dalam drama adalah...",o:["Menilai kostum para pemain","Memahami konflik dan penyelesaian yang terdapat dalam cerita drama","Menghitung jumlah adegan dalam drama","Melihat siapa sutradaranya"],a:1},
+  {t:"Hakikat Karya Ilmiah",q:"Ciri utama yang membedakan karya ilmiah dari karya non-ilmiah adalah...",o:["Menggunakan bahasa yang indah dan bersajak","Berdasarkan fakta, data, dan penalaran logis yang dapat diverifikasi","Ditulis oleh orang yang terkenal","Diterbitkan oleh penerbit besar"],a:1},
+  {t:"Sistematika Ilmiah",q:"Urutan sistematika karya ilmiah yang benar adalah...",o:["Pembahasan – pendahuluan – penutup – abstrak","Pendahuluan – kajian pustaka – metode – pembahasan – penutup","Penutup – metode – pembahasan – pendahuluan","Abstrak – penutup – pembahasan – pendahuluan"],a:1},
+  {t:"Daftar Pustaka (EBI)",q:"Penulisan daftar pustaka buku yang benar berdasarkan EBI adalah...",o:["Nama depan pengarang, (tahun terbit), Judul Buku, Kota: Penerbit","Nama belakang, nama depan. (tahun). Judul buku (cetak miring). Kota: Penerbit.","Judul buku – pengarang – penerbit – tahun","Penerbit, kota, tahun, nama pengarang, judul"],a:1},
+  {t:"Rumusan Masalah",q:"Rumusan masalah dalam karya ilmiah harus ditulis dalam bentuk...",o:["Pernyataan panjang yang menjelaskan tujuan penelitian","Kalimat tanya yang jelas, spesifik, dan dapat dijawab melalui penelitian","Paragraf deskriptif tentang latar belakang masalah","Daftar fakta-fakta yang ditemukan peneliti"],a:1},
+  {t:"Menganalisis Argumen",q:"Argumen yang kuat dalam karya ilmiah ditandai dengan...",o:["Menggunakan kata-kata yang emosional dan dramatis","Didukung data valid, fakta, dan penalaran yang logis","Ditulis dalam kalimat yang sangat panjang","Banyak menggunakan pendapat pribadi pengarang"],a:1},
+  {t:"Ragam Bahasa Ilmiah",q:"Ciri ragam bahasa ilmiah adalah...",o:["Subjektif, puitis, dan penuh majas","Objektif, lugas, sistematis, dan tidak ambigu","Informal, santai, dan menggunakan banyak singkatan","Emosional dan penuh pendapat pribadi"],a:1}
+];
+
+const LETTERS = ['A','B','C','D'];
+let cur = 0, ans = new Array(40).fill(-1), submitted = false;
+let pName = '', pKelas = '', pAbsen = '';
+
+// LocalStorage helpers
+function loadResults() {
+  try { return JSON.parse(localStorage.getItem('bindo-results') || '[]'); } catch(e) { return []; }
+}
+function saveResult(name, kelas, absen, score, correct) {
+  const results = loadResults();
+  results.push({ name, kelas, absen, score, correct, date: new Date().toLocaleDateString('id-ID'), time: Date.now() });
+  results.sort((a,b) => b.score - a.score || a.time - b.time);
+  try { localStorage.setItem('bindo-results', JSON.stringify(results)); } catch(e) {}
+}
+
+function startQuiz() {
+  const n = document.getElementById('inp-name').value.trim();
+  const k = document.getElementById('inp-kelas').value.trim();
+  const ab = document.getElementById('inp-absen').value.trim();
+  if (!n) { alert('Masukkan nama lengkap dulu!'); return; }
+  pName = n; pKelas = k || '—'; pAbsen = ab || '—';
+  showScreen('quiz-screen');
+  renderQ();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function renderQ() {
+  const q = Q[cur];
+  const pct = Math.round((cur+1)/Q.length*100);
+  document.getElementById('q-counter').textContent = `Soal ${cur+1} / ${Q.length}`;
+  document.getElementById('q-pct').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('q-topic').textContent = q.t;
+  document.getElementById('q-text').textContent = q.q;
+
+  const opts = document.getElementById('q-opts');
+  opts.innerHTML = '';
+  q.o.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    let cls = '';
+    if (submitted) {
+      if (i === q.a) cls = 'correct';
+      else if (i === ans[cur] && ans[cur] !== q.a) cls = 'wrong';
+    } else if (ans[cur] === i) cls = 'selected';
+    if (cls) btn.classList.add(cls);
+    btn.innerHTML = `<span class="letter">${LETTERS[i]}.</span><span>${o}</span>`;
+    if (!submitted) btn.onclick = () => { ans[cur] = i; renderQ(); };
+    else btn.disabled = true;
+    opts.appendChild(btn);
+  });
+
+  const fb = document.getElementById('q-feedback');
+  if (submitted && ans[cur] !== -1 && ans[cur] !== q.a) {
+    fb.textContent = `Jawaban benar: ${LETTERS[q.a]}. ${q.o[q.a]}`;
+    fb.classList.add('show');
+  } else {
+    fb.classList.remove('show');
+  }
+
+  document.getElementById('btn-prev').disabled = cur === 0;
+  document.getElementById('btn-next').disabled = cur === Q.length - 1;
+  const allDone = ans.every(a => a !== -1);
+  const sub = document.getElementById('btn-submit');
+  if (!submitted && allDone) sub.classList.add('show');
+  else sub.classList.remove('show');
+  document.getElementById('btn-next').style.display = submitted ? 'none' : '';
+
+  renderDots();
+}
+
+function renderDots() {
+  const nav = document.getElementById('dot-nav');
+  nav.innerHTML = '';
+  ans.forEach((a, i) => {
+    const d = document.createElement('button');
+    d.className = 'dot';
+    if (submitted) d.classList.add(a === Q[i].a ? 'correct-d' : 'wrong-d');
+    else if (a !== -1) d.classList.add('answered');
+    if (i === cur) d.classList.add('current');
+    d.onclick = () => { cur = i; renderQ(); };
+    nav.appendChild(d);
+  });
+}
+
+function go(dir) {
+  cur = Math.max(0, Math.min(Q.length-1, cur+dir));
+  renderQ();
+}
+
+function handleSubmit() {
+  const blank = ans.filter(a => a === -1).length;
+  if (blank > 0 && !confirm(`Masih ada ${blank} soal kosong. Kumpulkan sekarang?`)) return;
+  submitted = true;
+  const correct = ans.filter((a,i) => a === Q[i].a).length;
+  const wrong = ans.filter((a,i) => a !== -1 && a !== Q[i].a).length;
+  const skip = ans.filter(a => a === -1).length;
+  const score = Math.round(correct / Q.length * 100);
+  saveResult(pName, pKelas, pAbsen, score, correct);
+  showResults(correct, wrong, skip, score);
+}
+
+function getGrade(s) {
+  if (s >= 90) return {g:'A — Sangat Baik 🌟', bg:'#dcfce7', c:'#166534'};
+  if (s >= 80) return {g:'B — Baik', bg:'#dbeafe', c:'#1e40af'};
+  if (s >= 70) return {g:'C — Cukup', bg:'#fef9c3', c:'#854d0e'};
+  if (s >= 60) return {g:'D — Perlu Belajar', bg:'#ffedd5', c:'#9a3412'};
+  return {g:'E — Perlu Remedial', bg:'#fee2e2', c:'#991b1b'};
+}
+
+function showResults(correct, wrong, skip, score) {
+  showScreen('result-screen');
+  document.getElementById('res-greeting').textContent = `Halo, ${pName}! 👋`;
+  document.getElementById('res-kelas').textContent = `Kelas ${pKelas} · Absen ${pAbsen}`;
+  document.getElementById('res-score').textContent = score;
+  document.getElementById('stat-b').textContent = correct;
+  document.getElementById('stat-s').textContent = wrong;
+  document.getElementById('stat-k').textContent = skip;
+  const gr = getGrade(score);
+  const gb = document.getElementById('res-grade');
+  gb.textContent = gr.g;
+  gb.style.background = gr.bg;
+  gb.style.color = gr.c;
+
+  // Review
+  const rl = document.getElementById('review-list');
+  rl.innerHTML = '';
+  Q.forEach((q, i) => {
+    const ok = ans[i] === q.a;
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ok ? 'ok' : 'ng');
+    const userAns = ans[i] !== -1 ? `${LETTERS[ans[i]]}. ${q.o[ans[i]]}` : '(tidak dijawab)';
+    const correctAns = `${LETTERS[q.a]}. ${q.o[q.a]}`;
+    div.innerHTML = `<span class="ri-icon">${ok ? '✓' : '✗'}</span>
+      <div class="ri-body"><strong>${i+1}.</strong> ${q.q}
+      <div class="ri-ans">${ok ? 'Benar: '+correctAns : `Jawabanmu: ${userAns} | Benar: ${correctAns}`}</div></div>`;
+    rl.appendChild(div);
+  });
+
+  // Leaderboard
+  const results = loadResults();
+  const lb = document.getElementById('lb-list');
+  lb.innerHTML = '';
+  document.getElementById('lb-count').textContent = results.length + ' peserta';
+  if (results.length === 0) {
+    lb.innerHTML = '<div class="lb-empty">Belum ada peserta lain.</div>';
+  } else {
+    results.slice(0, 25).forEach((r, i) => {
+      const isMe = r.name === pName && r.score === score;
+      const div = document.createElement('div');
+      div.className = 'lb-row' + (isMe ? ' me' : '');
+      const medals = ['🥇','🥈','🥉'];
+      div.innerHTML = `<span class="lb-rank ${i<3?'top':''}">${medals[i]||('#'+(i+1))}</span>
+        <span class="lb-name">${r.name} <span class="lb-kelas">${r.kelas} · ${r.absen||'—'}</span></span>
+        <span class="lb-date">${r.date}</span>
+        <span class="lb-score">${r.score}</span>`;
+      lb.appendChild(div);
+    });
+  }
+}
+
+function resetQuiz() {
+  cur = 0; ans = new Array(40).fill(-1); submitted = false;
+  pName = ''; pKelas = ''; pAbsen = '';
+  document.getElementById('inp-name').value = '';
+  document.getElementById('inp-kelas').value = '';
+  document.getElementById('inp-absen').value = '';
+  showScreen('reg-screen');
+}
+</script>
+</body>
+</html>
